@@ -1,0 +1,47 @@
+// Configurações de convidado (exemplo)
+const guests = {
+    "abc123": { name: "Juliana", maxGuests: 5 },
+    "def456": { name: "Vinícius", maxGuests: 1 }
+};
+
+// Pegar ID do link (ex: ?id=abc123)
+const urlParams = new URLSearchParams(window.location.search);
+const guestId = urlParams.get('id');
+
+const guest = guests[guestId];
+
+const guestNameSpan = document.getElementById('guestName');
+const acompanhantesContainer = document.getElementById('acompanhantesContainer');
+const rsvpForm = document.getElementById('rsvpForm');
+const rsvpSuccess = document.getElementById('rsvpSuccess');
+
+if (guest) {
+    guestNameSpan.textContent = guest.name;
+
+    for (let i = 1; i <= guest.maxGuests; i++) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.name = `acompanhante${i}`;
+        input.placeholder = `Nome do acompanhante ${i}`;
+        acompanhantesContainer.appendChild(input);
+    }
+} else {
+    guestNameSpan.textContent = "Convidado não identificado";
+    rsvpForm.style.display = 'none';
+}
+
+// Função para enviar dados para Google Sheets
+rsvpForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const data = { convidado: guest.name };
+    for (let i = 1; i <= guest.maxGuests; i++) {
+        data[`acompanhante${i}`] = rsvpForm[`acompanhante${i}`].value;
+    }
+
+    // Aqui você integra com a API do Google Sheets
+    console.log("Dados a enviar:", data);
+
+    // Simulação de sucesso
+    rsvpForm.style.display = 'none';
+    rsvpSuccess.classList.remove('hidden');
+});

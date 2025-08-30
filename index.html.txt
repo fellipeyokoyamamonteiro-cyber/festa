@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite 1º Aniversário – Gêmeos Yokoyama</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🎉 1º Aniversário dos Gêmeos Yokoyama 🎉</h1>
+        <p>Você está convidado para uma festa muito especial!</p>
+    </header>
+
+    <section id="evento">
+        <h2>Detalhes do Evento</h2>
+        <p><strong>Data:</strong> 10/11/2025</p>
+        <p><strong>Hora:</strong> 15:00</p>
+        <p><strong>Local:</strong> Rua Exemplo, 123, São Gonçalo - RJ</p>
+        <p><strong>Mapa:</strong> <a href="https://goo.gl/maps/EXEMPLO" target="_blank">Clique aqui para ver no Google Maps</a></p>
+    </section>
+
+    <section id="rsvp">
+        <h2>Confirme sua presença</h2>
+        <p>Nome do convidado: <span id="guestName">Carregando...</span></p>
+        <form id="rsvpForm">
+            <div id="acompanhantesContainer"></div>
+            <button type="submit">Confirmar Presença</button>
+        </form>
+        <p id="rsvpSuccess" class="hidden">Presença confirmada! Obrigado 😊</p>
+    </section>
+
+    <footer>
+        <p>Fonte: Gêmeos Yokoyama</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

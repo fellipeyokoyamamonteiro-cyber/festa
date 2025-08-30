@@ -1,0 +1,77 @@
+/* Reset simples */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.5;
+    background: #fff8f0;
+    color: #333;
+    padding: 20px;
+}
+
+header, section, footer {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2em;
+    color: #ff6f61;
+}
+
+h2 {
+    font-size: 1.5em;
+    color: #ff6f61;
+    margin-bottom: 15px;
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+a {
+    color: #ff6f61;
+    text-decoration: none;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+input {
+    padding: 10px;
+    margin-bottom: 10px;
+    width: 80%;
+    max-width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #ff6f61;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e55b50;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+    h1 { font-size: 1.5em; }
+    h2 { font-size: 1.2em; }
+}
